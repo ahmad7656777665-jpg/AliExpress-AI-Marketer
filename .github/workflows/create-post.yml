@@ -1,0 +1,43 @@
+name: AliExpress Marketing Agent
+
+on:
+  workflow_dispatch:
+    inputs:
+      product_name:
+        description: Product name
+        required: true
+        type: string
+      product_price:
+        description: Product price
+        required: true
+        type: string
+      product_link:
+        description: Affiliate link
+        required: true
+        type: string
+
+jobs:
+  create-post:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Create marketing post
+        run: python main.py
+        env:
+          PRODUCT_NAME: ${{ inputs.product_name }}
+          PRODUCT_PRICE: ${{ inputs.product_price }}
+          PRODUCT_LINK: ${{ inputs.product_link }}
+
+      - name: Save generated post
+        uses: actions/upload-artifact@v4
+        with:
+          name: marketing-post
+          path: post.txt
