@@ -1,52 +1,37 @@
-import json
+import os
 from datetime import datetime
 
-def create_post(product):
-    name = product["name"]
-    price = product["price"]
-    link = product["link"]
-    image = product["image"]
-
-    post = f"""
-🔥 عرض مميز من AliExpress!
+def create_post(name, price, link):
+    return f"""
+🔥 اكتشف هذا المنتج المميز!
 
 ✨ {name}
 
 💰 السعر: {price}
 
-🛒 اكتشف المنتج واطلبه من هنا:
+🛍️ شاهد المنتج من هنا:
 {link}
 
-📸 صورة المنتج:
-{image}
+لا تفوت الفرصة! ❤️
 
-لا تفوت العرض! ❤️
-
-#AliExpress #تسوق_ذكي #عروض
+#AliExpress #عروض #تسوق_ذكي
 """
-    return post.strip()
-
 
 def main():
-    print("================================")
-    print("   AliExpress AI Marketing Agent")
-    print("================================")
+    name = os.getenv("PRODUCT_NAME", "منتج مميز من AliExpress")
+    price = os.getenv("PRODUCT_PRICE", "غير محدد")
+    link = os.getenv("PRODUCT_LINK", "")
 
-    product = {
-        "name": input("اسم المنتج: "),
-        "price": input("السعر: "),
-        "link": input("رابط التسويق بالعمولة: "),
-        "image": input("رابط صورة المنتج: ")
-    }
+    if not link:
+        raise ValueError("يجب إضافة رابط المنتج")
 
-    post = create_post(product)
+    post = create_post(name, price, link)
 
     with open("post.txt", "w", encoding="utf-8") as file:
         file.write(post)
 
-    print("\nتم تجهيز المنشور بنجاح!")
+    print("تم إنشاء المنشور بنجاح!")
     print(post)
-
 
 if __name__ == "__main__":
     main()
